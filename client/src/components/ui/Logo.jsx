@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Zap } from "lucide-react";
 
 /**
- * Brand logo with purple lightning badge and JobAgent.ai wordmark.
+ * Brand logo with purple lightning badge and Autonomus.AI wordmark.
  * Supports `darkBackground` for dark #0a2540 surfaces like the footer.
  */
 export default function Logo({ darkBackground = false, onClick }) {
@@ -20,7 +20,7 @@ export default function Logo({ darkBackground = false, onClick }) {
           darkBackground ? "text-white" : "text-[#0a2540]"
         }`}
       >
-        JobAgent<span className="text-[#635bff]">.ai</span>
+        Autonomus<span className="text-[#635bff]">.AI</span>
       </span>
     </Link>
   );

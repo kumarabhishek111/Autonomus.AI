@@ -80,7 +80,7 @@ export default function DashboardPreview() {
             <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#635bff] text-white">
               <Zap className="h-3 w-3 fill-current" />
             </span>
-            <span>JobAgent.ai</span>
+            <span>Autonomus.AI</span>
           </div>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-emerald-700">

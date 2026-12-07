@@ -20,7 +20,7 @@ export default function LegalPage({ type = "privacy" }) {
             {isPrivacy ? (
               <>
                 <p>
-                  JobAgent.ai stores only the account, resume, and application tracking data required
+                  Autonomus.AI stores only the account, resume, and application tracking data required
                   to prepare and manage your job outreach.
                 </p>
                 <p>
@@ -32,7 +32,7 @@ export default function LegalPage({ type = "privacy" }) {
             ) : (
               <>
                 <p>
-                  By using JobAgent.ai, you agree to review generated emails before sending, respect
+                  By using Autonomus.AI, you agree to review generated emails before sending, respect
                   daily sending limits, and send outreach only for legitimate job applications.
                 </p>
                 <p>

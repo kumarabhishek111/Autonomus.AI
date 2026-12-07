@@ -203,7 +203,7 @@ export default function GmailOutreachPanel({ onActivityChanged, onSwitchTab }) {
                   className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#635bff]"
                 />
                 <span>
-                  I grant consent for JobAgent.ai to send only the job application emails I
+                  I grant consent for Autonomus.AI to send only the job application emails I
                   explicitly review and approve through my Gmail account, subject to daily sending
                   limits.
                 </span>

@@ -250,7 +250,7 @@ export default function DashboardOverview({ overview, onRefresh, onSwitchTab }) 
           <div>
             <h2 className="text-base font-bold text-[#0a2540]">Target Job Categories</h2>
             <p className="mt-1 text-xs text-[#425466]">
-              Select the roles you want JobAgent.ai to focus on.
+              Select the roles you want Autonomus.AI to focus on.
             </p>
           </div>
           <Button

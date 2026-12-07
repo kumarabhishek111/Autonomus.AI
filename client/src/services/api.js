@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || "/api";
+const API_BASE = (import.meta.env.VITE_API_URL || "/api").replace(/\/+$/, "");
 export const TOKEN_STORAGE_KEY = "jobagent_token";
 
 /**
@@ -22,6 +22,11 @@ export async function apiRequest(path, options = {}) {
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 405 && API_BASE === "/api") {
+      throw new Error(
+        "Backend API URL is not configured (VITE_API_URL is missing). Deploy server/ and set VITE_API_URL in Vercel."
+      );
+    }
     throw new Error(data.message || `Request failed (${response.status})`);
   }
   return data;

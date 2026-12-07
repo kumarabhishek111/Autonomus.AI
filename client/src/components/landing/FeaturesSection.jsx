@@ -144,7 +144,7 @@ export default function FeaturesSection() {
               skills to the exact job description. 98% unique content rate.
             </p>
 
-            {/* Generic vs JobAgent Visual Comparison Widget */}
+            {/* Generic vs Autonomus.AI Visual Comparison Widget */}
             <div className="mt-5 grid grid-cols-2 gap-3">
               <div className="rounded-xl border border-rose-200/70 bg-rose-50/50 p-3.5">
                 <div className="text-[10px] font-bold tracking-wider text-rose-500">GENERIC</div>
@@ -158,7 +158,7 @@ export default function FeaturesSection() {
               <div className="rounded-xl border border-[#635bff]/25 bg-[#635bff]/[0.04] p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold tracking-wider text-[#635bff]">
-                    JOBAGENT
+                    AUTONOMUS.AI
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600">
                     <Check className="h-3 w-3" /> 98% unique

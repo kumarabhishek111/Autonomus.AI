@@ -41,7 +41,7 @@ export default function Footer() {
                 href="https://x.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="JobAgent.ai on X"
+                aria-label="Autonomus.AI on X"
                 className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Twitter className="h-4 w-4" />
@@ -50,7 +50,7 @@ export default function Footer() {
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="JobAgent.ai on LinkedIn"
+                aria-label="Autonomus.AI on LinkedIn"
                 className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
               >
                 <Linkedin className="h-4 w-4" />
@@ -121,7 +121,7 @@ export default function Footer() {
 
         {/* Bottom Copyright Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
-          <p>© 2026 JobAgent.ai. All rights reserved.</p>
+          <p>© 2026 Autonomus.AI. All rights reserved.</p>
           <p>Built for job seekers, by job seekers.</p>
         </div>
       </div>

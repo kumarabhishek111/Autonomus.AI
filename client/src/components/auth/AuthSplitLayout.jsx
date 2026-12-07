@@ -97,7 +97,7 @@ export default function AuthSplitLayout({ panelSide = "right", children }) {
       )}
 
       <div className="relative text-xs text-slate-400">
-        © 2026 JobAgent.ai · Protected with Google OAuth 2.0 & JWT
+        © 2026 Autonomus.AI · Protected with Google OAuth 2.0 & JWT
       </div>
     </aside>
   );

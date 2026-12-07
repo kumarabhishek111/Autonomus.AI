@@ -9,7 +9,7 @@ router.get("/health", (req, res) => {
 
   res.json({
     ok: true,
-    service: "JobAgent.ai API",
+    service: "Autonomus.AI API",
     database,
     timestamp: new Date().toISOString(),
   });

@@ -6,7 +6,7 @@ import SectionHeader from "../ui/SectionHeader";
 const FAQ_ITEMS = [
   {
     number: "01",
-    question: "How does JobAgent.ai find jobs?",
+    question: "How does Autonomus.AI find jobs?",
     answer:
       "You can add jobs directly in your dashboard or browse curated opportunities from permitted job sources. Our AI matches your resume skills against each job description and prepares targeted outreach drafts.",
   },
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
     number: "03",
     question: "Is it safe to connect my Gmail account?",
     answer:
-      "Yes. JobAgent.ai uses official Google OAuth 2.0—we never ask for your Gmail password or app passwords. You explicitly review and approve emails before they are sent, and you can revoke access anytime from your Google Account settings.",
+      "Yes. Autonomus.AI uses official Google OAuth 2.0—we never ask for your Gmail password or app passwords. You explicitly review and approve emails before they are sent, and you can revoke access anytime from your Google Account settings.",
   },
   {
     number: "04",

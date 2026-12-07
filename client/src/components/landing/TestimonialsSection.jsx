@@ -50,7 +50,7 @@ const ROW_TWO = [
     avatarClass: "bg-rose-100 text-rose-700",
     role: "Backend Developer · 4 offers in 6 weeks",
     quote:
-      "Manually, I could send maybe 5 applications a day. JobAgent sent 600+ in my first month — all personalized, all from my inbox. The math just makes sense.",
+      "Manually, I could send maybe 5 applications a day. Autonomus.AI sent 600+ in my first month — all personalized, all from my inbox. The math just makes sense.",
   },
 ];
 
