@@ -22,7 +22,7 @@ app.use((req, res, next) => {
 });
 
 // Allow requests from our React client (supports comma-separated origins in CLIENT_URL)
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const allowedOrigins = (process.env.CLIENT_URL || "https://autonomus-ai-tan.vercel.app/")
   .split(",")
   .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
