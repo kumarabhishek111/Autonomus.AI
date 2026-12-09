@@ -85,7 +85,7 @@ export async function getConnectUrl(req, res, next) {
  * Google OAuth 2.0 redirect target: verifies CSRF state, exchanges code, encrypts & stores tokens.
  */
 export async function oauthCallback(req, res) {
-  const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
+  const clientUrl = process.env.CLIENT_URL || "https://autonomus-ai-tan.vercel.app/";
   const { code, state, error } = req.query;
 
   if (error || !code || !state) {
