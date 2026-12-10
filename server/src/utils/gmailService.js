@@ -17,7 +17,7 @@ export function getOAuth2Client() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   const redirectUri =
-    process.env.GOOGLE_REDIRECT_URI || "http://localhost:5000/api/gmail/callback";
+    process.env.GOOGLE_REDIRECT_URI;
 
   if (!clientId || !clientSecret) {
     const err = new Error(
