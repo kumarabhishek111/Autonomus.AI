@@ -16,7 +16,7 @@
     "express": "^4.21.2",
     "googleapis": "^191.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.10.0",
+    "mongoose": "^9.13.6",
     "multer": "^2.5.0",
     "pdf-parse": "^2.4.5"
   }
