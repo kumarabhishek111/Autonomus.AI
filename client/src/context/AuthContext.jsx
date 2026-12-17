@@ -15,20 +15,25 @@ export function AuthProvider({ children }) {
       return;
     }
 
+    let active = true;
+    const current = () => active && localStorage.getItem(TOKEN_STORAGE_KEY) === token;
     apiRequest("/auth/me")
       .then((data) => {
-        setUser(data.user);
+        if (current()) setUser(data.user);
       })
-      .catch(() => {
+      .catch((error) => {
+        if (!current() || error.status !== 401) return;
         localStorage.removeItem(TOKEN_STORAGE_KEY);
         setUser(null);
       })
       .finally(() => {
-        setLoading(false);
+        if (active) setLoading(false);
       });
+    return () => { active = false; };
   }, []);
 
   const saveSession = (data) => {
+    if (!data.token || !data.user) throw new Error("Invalid sign-in response.");
     localStorage.setItem(TOKEN_STORAGE_KEY, data.token);
     setUser(data.user);
     return data;

@@ -150,3 +150,44 @@ describe("Resume Parser, AI Grounding & Gmail Security Utils", () => {
     assert.ok(decoded.includes("To: hr@company.com"));
   });
 });
+
+describe("Authentication and Gmail redirects", () => {
+  it("logs in with a hashed password and restores the session", async (t) => {
+    const { default: mongoose } = await import("mongoose");
+    const { default: User } = await import("../src/models/User.js");
+    const { default: bcrypt } = await import("bcryptjs");
+    const user = new User({
+      fullName: "Test User", email: "test@example.com", passwordHash: await bcrypt.hash("example123", 4),
+    });
+    Object.defineProperty(mongoose.connection, "readyState", { configurable: true, value: 1 });
+    t.after(() => { delete mongoose.connection.readyState; });
+    t.mock.method(User, "findOne", ({ email }) => ({
+      select: (field) => email === user.email && field === "+passwordHash" ? user : null,
+    }));
+    t.mock.method(User, "findById", async (id) => id === user.id ? user : null);
+    const response = await fetch(baseUrl + "/api/auth/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: " TEST@example.com ", password: "example123" }),
+    });
+    assert.equal(response.status, 200);
+    const { token } = await response.json();
+    const me = await fetch(baseUrl + "/api/auth/me", { headers: { Authorization: "Bearer " + token } });
+    assert.equal(me.status, 200);
+    assert.equal((await me.json()).user.email, user.email);
+  });
+
+  it("rejects Gmail state as a login session", async () => {
+    const { signOAuthState, verifyOAuthState } = await import("../src/utils/gmailService.js");
+    const { verifyAuthToken } = await import("../src/utils/jwt.js");
+    const state = signOAuthState("test-id");
+    assert.equal(verifyOAuthState(state), "test-id");
+    assert.throws(() => verifyAuthToken(state));
+  });
+
+  it("sends canceled consent back to a valid dashboard URL", async () => {
+    const { clientOrigin } = await import("../src/config/origins.js");
+    const result = await fetch(baseUrl + "/api/gmail/callback?error=access_denied", { redirect: "manual" });
+    assert.equal(result.headers.get("location"), clientOrigin + "/dashboard?tab=gmail&gmail=error");
+    assert.equal(result.headers.get("cache-control"), "no-store");
+  });
+});

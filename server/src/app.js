@@ -1,4 +1,5 @@
 import express from "express";
+import { clientOrigins } from "./config/origins.js";
 import cors from "cors";
 import healthRoutes from "./routes/healthRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
@@ -21,16 +22,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Allow requests from our React client (supports comma-separated origins in CLIENT_URL)
-const allowedOrigins = (process.env.CLIENT_URL || "https://autonomus-ai-tan.vercel.app/")
-  .split(",")
-  .map((origin) => origin.trim().replace(/\/+$/, ""))
-  .filter(Boolean);
-
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+      if (!origin || clientOrigins.includes(origin.replace(/\/+$/, ""))) {
         return callback(null, true);
       }
       return callback(new Error(`CORS blocked for origin: ${origin}`));

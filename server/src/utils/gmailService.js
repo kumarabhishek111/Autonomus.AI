@@ -1,4 +1,5 @@
 import { google } from "googleapis";
+import { googleRedirectUri } from "../config/origins.js";
 import jwt from "jsonwebtoken";
 import { decryptToken, encryptToken } from "./tokenCrypto.js";
 
@@ -16,11 +17,16 @@ function getJwtSecret() {
 export function getOAuth2Client() {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-  const redirectUri = process.env.GOOGLE_REDIRECT_URI;
+  let redirectUri;
+  try {
+    redirectUri = googleRedirectUri();
+  } catch {
+    throw Object.assign(new Error("Invalid GOOGLE_REDIRECT_URI on the API server."), { status: 503 });
+  }
 
-  if (!clientId || !clientSecret) {
+  if (!clientId || !clientSecret || !process.env.JWT_SECRET) {
     const err = new Error(
-      "Google OAuth 2.0 is not configured yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in server/.env."
+      "Google OAuth is not configured on the API server."
     );
     err.status = 503;
     throw err;

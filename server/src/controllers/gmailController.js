@@ -1,4 +1,5 @@
 import { google } from "googleapis";
+import { clientOrigin } from "../config/origins.js";
 import mongoose from "mongoose";
 import Application from "../models/Application.js";
 import OptOut from "../models/OptOut.js";
@@ -44,6 +45,13 @@ export function getGmailStatus(req, res) {
   const dailyLimit = DAILY_LIMITS[req.user.plan] || DAILY_LIMITS.starter;
   const dailySentCount = getEffectiveDailyCount(req.user);
 
+  let oauthConfigured = false;
+  try {
+    getOAuth2Client();
+    oauthConfigured = true;
+  } catch {
+    // The rest of the dashboard remains usable without Google configuration.
+  }
   return res.json({
     ok: true,
     connected: Boolean(req.user.gmailConnected),
@@ -51,7 +59,7 @@ export function getGmailStatus(req, res) {
     consentGivenAt: req.user.gmailConsentGivenAt,
     dailySentCount,
     dailyLimit,
-    oauthConfigured: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
+    oauthConfigured,
   });
 }
 
@@ -85,11 +93,12 @@ export async function getConnectUrl(req, res, next) {
  * Google OAuth 2.0 redirect target: verifies CSRF state, exchanges code, encrypts & stores tokens.
  */
 export async function oauthCallback(req, res) {
-  const clientUrl = process.env.CLIENT_URL;
+  res.set("Cache-Control", "no-store");
+  res.set("Referrer-Policy", "no-referrer");
   const { code, state, error } = req.query;
 
   if (error || !code || !state) {
-    return res.redirect(`${clientUrl}/dashboard?tab=gmail&gmail=error`);
+    return res.redirect(`${clientOrigin}/dashboard?tab=gmail&gmail=error`);
   }
 
   try {
@@ -102,6 +111,10 @@ export async function oauthCallback(req, res) {
     const profile = await oauth2.userinfo.get();
     const gmailEmail = String(profile.data.email || "").toLowerCase();
 
+    if (!gmailEmail || !tokens.access_token || !tokens.refresh_token ||
+        !tokens.scope?.split(" ").includes("https://www.googleapis.com/auth/gmail.send")) {
+      throw new Error("Incomplete Gmail authorization");
+    }
     const updates = {
       gmailConnected: true,
       gmailEmail,
@@ -114,11 +127,12 @@ export async function oauthCallback(req, res) {
       updates.gmailRefreshToken = encryptToken(tokens.refresh_token);
     }
 
-    await User.findByIdAndUpdate(userId, updates);
-    return res.redirect(`${clientUrl}/dashboard?tab=gmail&gmail=connected`);
+    const account = await User.findByIdAndUpdate(userId, updates);
+    if (!account) throw new Error("Account no longer exists");
+    return res.redirect(`${clientOrigin}/dashboard?tab=gmail&gmail=connected`);
   } catch (err) {
     console.error("Gmail OAuth callback failed:", err.message);
-    return res.redirect(`${clientUrl}/dashboard?tab=gmail&gmail=error`);
+    return res.redirect(`${clientOrigin}/dashboard?tab=gmail&gmail=error`);
   }
 }
 

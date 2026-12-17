@@ -55,3 +55,18 @@ describe("Frontend Form & File Validation", () => {
     );
   });
 });
+
+it("uses /api and rejects a successful HTML rewrite as a login response", async (t) => {
+  const { apiRequest } = await import("../src/services/api.js");
+  const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: { getItem: () => null } });
+  t.after(() => {
+    if (original) Object.defineProperty(globalThis, "localStorage", original);
+    else delete globalThis.localStorage;
+  });
+  t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "/api/auth/login");
+    return new Response("<html></html>");
+  });
+  await assert.rejects(apiRequest("/auth/login"), /unexpected response/);
+});

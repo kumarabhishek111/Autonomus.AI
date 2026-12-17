@@ -21,5 +21,8 @@ export function signAuthToken(userId) {
  * Verifies a Bearer JWT and returns its decoded payload.
  */
 export function verifyAuthToken(token) {
-  return jwt.verify(token, getJwtSecret());
+  const payload = jwt.verify(token, getJwtSecret(), { algorithms: ["HS256"] });
+  // Existing sessions have no purpose. Never accept a Gmail state as a session.
+  if (!payload.sub || payload.purpose !== undefined) throw new Error("Invalid session");
+  return payload;
 }

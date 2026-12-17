@@ -213,10 +213,9 @@ export default function GmailOutreachPanel({ onActivityChanged, onSwitchTab }) {
                 <ShieldCheck className="h-4 w-4" /> Connect Gmail with Google OAuth 2.0
               </Button>
 
-              {!status?.oauthConfigured && (
+              {status?.oauthConfigured === false && (
                 <p className="text-[11px] text-amber-700">
-                  Note: Set <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> in{" "}
-                  <code>server/.env</code> to launch the live Google consent screen.
+                  Gmail connection is unavailable. The API server needs Google OAuth configuration.
                 </p>
               )}
             </div>
